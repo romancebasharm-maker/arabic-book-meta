@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-book-meta"
+version = "0.1.0"
+description = "Arabic book metadata by ISBN: fetch, merge and normalize title, authors, publisher, year and cover from Google Books and Open Library."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "romancebasharm-maker" }]
+keywords = ["arabic", "books", "isbn", "metadata", "openlibrary", "google-books", "normalization"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Arabic",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Text Processing :: Linguistic",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+arabic-book-meta = "arabic_book_meta.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/romancebasharm-maker/arabic-book-meta"
+Issues = "https://github.com/romancebasharm-maker/arabic-book-meta/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "live: tests that call the real Google Books / Open Library APIs",
+]
